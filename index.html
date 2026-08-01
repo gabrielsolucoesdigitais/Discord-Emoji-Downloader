@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+    <title>Discord Emoji Downloader — Export emojis &amp; stickers to ZIP</title>
+
+    <meta name="author" content="Tiemen (original), gabrielsolucoesdigitais (modification)" />
+    <meta name="description" content="Download all emojis and stickers from a Discord server in a single ZIP file. Fast, free and open source." />
+    <meta name="keywords" content="discord, emoji, emojis, stickers, discord emoji downloader, download emoji, export discord emojis, emoji zip" />
+    <meta name="theme-color" content="#5865f2" />
+    <meta name="color-scheme" content="dark" />
+
+    <meta property="og:title" content="Discord Emoji Downloader" />
+    <meta property="og:description" content="Download all emojis and stickers from a Discord server in a single ZIP file." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thatiemsz.github.io/Discord-Emoji-Downloader/" />
+    <meta property="og:image" content="./assets/favicon.svg" />
+
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" type="text/css" href="./assets/app.css" />
+    <link rel="manifest" href="./manifest.json" />
+</head>
+
+<body>
+    <!-- GTranslate: https://gtranslate.com -->
+    <div class="gtranslate_wrapper"></div>
+    <script>window.gtranslateSettings = {"default_language":"pt","languages":["pt","en","es","fr","de","it","nl","pl","ru","uk","tr","ar","he","hi","ja","ko","zh-CN","zh-TW","vi","th","id","ms","sv","no","da","fi","cs","hu","ro","el","bg","hr","sk","sl","lt","lv","et","bn","pa","ta","te","ne","mr","gu","ur","fa","sw","af","sq","az","be","bs","ca","ceb","eo","eu","ga","gl","haw","hmn","ht","hy","is","jw","ka","kk","km","kn","ku","ky","la","lo","lb","mi","mk","ml","mn","my","or","ps","pt-PT","rm","rw","sd","si","sm","sn","so","st","su","tg","tk","tl","tt","ug","uz","xh","yi","yo","zu"],"wrapper_selector":".gtranslate_wrapper"}</script>
+    <script src="https://cdn.gtranslate.net/widgets/latest/dwf.js" defer></script>
+    <div class="page">
+        <header class="site-header">
+            <div class="brand">
+                <img src="./assets/favicon.svg" alt="Discord Emoji Downloader logo" class="brand-logo" />
+                <span>
+                    <span class="brand-title">Emoji Downloader</span>
+                    <span class="brand-sub">for Discord</span>
+                </span>
+            </div>
+            <nav class="site-nav">
+                <a href="https://github.com/ThaTiemsz/Discord-Emoji-Downloader" target="_blank" rel="noopener">Código-fonte</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>Discord Emoji Downloader</h1>
+            <p>Exporte todos os emojis e stickers de qualquer servidor do Discord em que você esteja em um único arquivo ZIP organizado — rápido, gratuito e de código aberto.</p>
+        </section>
+
+        <main>
+            <div class="ui inverted raised very padded text container segment">
+        <h1 class="ui header">Discord Emoji Downloader</h1>
+
+        <div class="ui inverted secondary pointing menu">
+            <a class="item active" data-tab="default">Padrão</a>
+            <a class="item" data-tab="manual">Manual</a>
+        </div>
+
+        <div class="ui inverted tab segment active" id="default-1" data-tab="default">
+            <div class="ui warning message">
+                <div class="header">
+                    Aviso: cuidado, compartilhar seu token de usuário pode ser perigoso!
+                </div>
+                Esta página não usa seu token de usuário de forma nociva e apenas o utiliza para autenticar com o Discord, buscar sua lista de servidores e seus emojis.<br />
+                (<a href="https://github.com/ThaTiemsz/Discord-Emoji-Downloader" target="_blank">O código-fonte pode ser encontrado aqui</a>)
+            </div>
+            <form class="ui inverted form">
+                <div class="field">
+                    <label>Token de Usuário <span class="link" onclick="javascript:helpModal();">(?)</span></label>
+                    <input type="password" name="token" id="token" placeholder="mfa.ABcd1e2Fgh3i-jKlmnoPQRstu4VWx4yz5A6b7cDEFGhiJk8LmNOPqR_sSTUV9XyzabcdeF0Xd" autocomplete="new-password" />
+                </div>
+                <button name="continue" id="continue" class="ui button">Continuar</button>
+            </form>
+        </div>
+
+        <div class="ui inverted tab segment" id="default-2" data-tab="default-hide">
+            <form class="ui inverted form">
+                <div class="field">
+                    <label>Servidor</label>
+                    <div class="ui fluid search selection dropdown" id="server-select">
+                        <input type="hidden" name="server" />
+                        <i class="dropdown icon"></i>
+                        <div class="default text">Selecionar Servidor</div>
+                    </div>
+                </div>
+                <div id="server-info" class="server-info" style="display:none"></div>
+                <div id="no-content" class="ui icon warning message" style="display:none">
+                    <i class="frown icon"></i>
+                    <div class="content">
+                        <div class="header">Não tem emoji e nem stickers</div>
+                        <p>Este servidor não possui emojis nem stickers para baixar.</p>
+                    </div>
+                </div>
+                <div class="field" id="emojis">
+                    <label>Selecionar emojis <span id="emojicount"></span></label>
+                    <div class="ui fluid multiple search selection dropdown" id="emoji-select">
+                        <input type="hidden" name="emojis" />
+                        <i class="dropdown icon"></i>
+                        <div class="default text">Selecionar Emojis</div>
+                    </div>
+                </div>
+                <div class="field" id="emojis2">
+                    <label>Selecionar emojis <span id="emojicount2"></span></label>
+                    <div class="ui fluid multiple search selection dropdown" id="emoji-select2">
+                        <input type="hidden" name="emojis2" />
+                        <i class="dropdown icon"></i>
+                        <div class="default text">Selecionar Emojis</div>
+                    </div>
+                </div>
+                <div class="field" id="stickers">
+                    <label>Selecionar stickers <span id="stickercount"></span></label>
+                    <div class="ui fluid multiple search selection dropdown" id="sticker-select">
+                        <input type="hidden" name="stickers" />
+                        <i class="dropdown icon"></i>
+                        <div class="default text">Selecionar Sticker</div>
+                    </div>
+                </div>
+                <div class="field">
+                    <button name="submit" id="submit" class="ui primary button">Enviar</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="ui inverted tab segment" id="manual" data-tab="manual">
+            <p>Faça uma requisição GET para <code>https://discord.com/api/v10/guilds/:id</code>, com <code>:id</code> sendo o ID do servidor, e certifique-se de estar autorizado com seu token de usuário. Depois copie e cole os dados JSON de resposta na área de texto abaixo <i>(onde um exemplo já está colocado)</i>.</p>
+            <p>
+                <div class="ui inverted form">
+                    <div class="field">
+                        <label>Objeto do Servidor</label>
+                        <div id="editor" style="height: 350px; width: 100%;"></div>
+                    </div>
+                    <div class="field">
+                        <button name="submit" id="submit" class="ui primary button">Enviar</button>
+                    </div>
+                </div>
+            </p>
+        </div>
+
+        <div id="messages">
+            <div class="ui icon message" id="loading">
+                <i class="notched circle loading icon"></i>
+                <div class="content">
+                    <div class="header" id="loading-header">
+                    Só um momento
+                    </div>
+                    <p id="loading-msg">Coletando os emojis/stickers para você.</p>
+                </div>
+            </div>
+
+            <div class="ui icon success message" id="success">
+                <i class="smile icon"></i>
+                <div class="content">
+                    <div class="header" id="success-header">
+                    Encontramos!
+                    </div>
+                    <p id="success-msg">Foram encontrados <strong id="emoji-count">NaN</strong> emojis e <strong id="sticker-count">NaN</strong> stickers, empacotados em um arquivo ZIP acima.</p>
+                </div>
+            </div>
+
+            <div class="ui icon error message" id="error">
+                <i class="warning circle icon"></i>
+                <div class="content">
+                    <div class="header" id="error-header">
+                        Ocorreu um erro
+                    </div>
+                    <p id="error-msg"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="ui basic modal">
+            <div class="ui icon header">
+                Como obter seu token de usuário
+            </div>
+            <div class="content">
+                <p>
+                    <ul>
+                        <li>Abra o aplicativo de desktop do Discord ou entre no site do Discord <a href="https://discord.com/app" target="_blank">aqui</a></li>
+                        <li>Abra as Ferramentas de Desenvolvedor do Chrome com o atalho de teclado <pre>F12</pre> ou <pre>Ctrl + Shift + I</pre></li>
+                        <li>Para habilitar a capacidade de colar no console, pode ser necessário digitar "<code style="user-select: all;">allow pasting</code>"</li>
+                        <li>
+                            Cole e execute o seguinte trecho:
+                            <p>
+                                <code style="user-select: all;">{webpackChunkdiscord_app.push([[Math.random()],{},e=>{e.b&&(m=Object.values(e.c))}]);let e=m.find((e=>!e?.exports?.messagesLoader&&e?.exports?.default?.getToken))?.exports?.default?.getToken?.();e?console.log(`"${e}"`):console.warn("Token not found.")}</code>
+                            </p>
+                        </li>
+                        <li>Seu token será retornado na parte inferior do console. Copie o conteúdo entre "". Este é o seu token de usuário.</li>
+                    </ul>
+                </p>
+            </div>
+            <div class="actions">
+                <div class="ui green ok inverted button">
+                    <i class="checkmark icon"></i>
+                    Entendi
+                </div>
+            </div>
+        </div>
+    </div>
+        </main>
+
+        <footer class="site-footer">
+            <p>Original por <a href="https://github.com/ThaTiemsz" target="_blank" rel="noopener">Tiemen</a><span class="sep">·</span>Modificado por <a href="https://github.com/gabrielsolucoesdigitais" target="_blank" rel="noopener">gabrielsolucoesdigitais</a><span class="sep">·</span><a href="https://github.com/ThaTiemsz/Discord-Emoji-Downloader" target="_blank" rel="noopener">Código no GitHub</a><span class="sep">·</span>Não afiliado ao Discord.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/ace.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/mode-json.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/semantic-ui/2.5.0/semantic.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script defer src="./assets/app.js"></script>
+    <script>
+        const helpModal = () => {
+            $('.ui.basic.modal').modal('show')
+        }
+    </script>
+</body>
+</html>
